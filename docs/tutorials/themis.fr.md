@@ -343,10 +343,12 @@ uv run python validate_manifest.py
 
 ## 11. Publier délibérément
 
-Placez votre `invoke_url` HTTPS publique et un `publisher_id` stable dans `capability.json` :
+Placez votre `invoke_url` HTTPS publique dans `capability.json` et la clé de votre propre compte du hub dans `.env`, sous `AIMARKET_API_KEY` ; `make publish` y inscrit le `publisher_id` de ce compte :
 
 ```bash
-aimarket publish capability.json --hub https://modelmarket.dev
+make policy            # what the hub asks of a seller; no account needed
+make publish-dry-run   # the exact request, checked; registers nothing
+make publish           # registers for the account that owns AIMARKET_API_KEY
 ```
 
 L'inscription dans Hub, l'identité, le stake, la politique de confiance, l'authentification, la

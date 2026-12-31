@@ -303,10 +303,12 @@ Volume сохраняет идентичность поставщика межд
 
 ## 11. Опубликуйте осознанно
 
-Задайте публичный HTTPS `invoke_url` и стабильный `publisher_id`:
+Задайте публичный HTTPS `invoke_url` и положите ключ своего аккаунта на хабе в `.env` как `AIMARKET_API_KEY`; `publisher_id` команда `make publish` поставит сама, по аккаунту ключа:
 
 ```bash
-aimarket publish capability.json --hub https://modelmarket.dev
+make policy            # what the hub asks of a seller; no account needed
+make publish-dry-run   # the exact request, checked; registers nothing
+make publish           # registers for the account that owns AIMARKET_API_KEY
 ```
 
 Идентичность, залог, политика доверия, аутентификация, биллинг, внешние rate limits и доступность —

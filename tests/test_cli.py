@@ -49,7 +49,16 @@ def test_scaffold_is_complete(tmp_path: Path):
     assert 'CMD ["python", "agent.py"]' in dockerfile
     generated_pyproject = (target / "pyproject.toml").read_text()
     assert 'build-backend = "setuptools.build_meta"' in generated_pyproject
-    assert 'py-modules = ["agent", "provider_signing", "configure_provider", "validate_manifest"]' in generated_pyproject
+    assert 'py-modules = ["agent", "provider_signing", "configure_provider", "validate_manifest", "publish"]' in generated_pyproject
+    # The way to a hub is in the project itself: what the hub asks, a dry run, the request (0.1.3).
+    makefile = (target / "Makefile").read_text()
+    for goal in ("policy:", "publish-dry-run:", "publish:"):
+        assert f"\n{goal}" in makefile
+    assert "aimarket publish" not in makefile, "that command needs an operator's token, which a newcomer has not got"
+    assert (target / "publish.py").is_file() and (target / "test_publish.py").is_file()
+    readme = (target / "README.md").read_text()
+    assert "## Publish" in readme and "make publish-dry-run" in readme and "start?role=provider" in readme
+    assert "AIMARKET_API_KEY" in (target / ".env.example").read_text()
     assert all("__PROJECT_" not in path.read_text(encoding="utf-8") for path in target.rglob("*") if path.is_file())
 
 

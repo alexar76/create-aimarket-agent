@@ -21,11 +21,10 @@ uv run python agent.py
 
 ### 更喜欢 TypeScript？
 
-生成器尚未发布到 npm。请使用下方源码命令（Node.js 22+），或[下载经过测试的 TypeScript 提供方项目](https://play.modelmarket.dev/start?lang=zh&role=provider&stack=typescript).
+同一个生成器已发布到 npm（Node.js 22+）：见下方命令。或[下载经过测试的 TypeScript 提供方项目](https://play.modelmarket.dev/start?lang=zh&role=provider&stack=typescript).
 
 ```bash
-git clone https://github.com/alexar76/create-aimarket-agent.git
-node create-aimarket-agent/npm/bin/cli.mjs my-agent
+npx create-aimarket-agent my-agent
 cd my-agent
 npm install && npm run configure && npm test && npm run dev
 ```

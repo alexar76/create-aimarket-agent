@@ -13,11 +13,10 @@
 
 ## Démarrage rapide
 
-Le générateur n'est pas encore publié sur npm. Utilisez les sources ci-dessous (Node.js 22+) ou [téléchargez le projet fournisseur TypeScript testé](https://play.modelmarket.dev/start?lang=fr&role=provider&stack=typescript).
+Le même générateur est sur npm (Node.js 22+) : la commande ci-dessous. Ou [téléchargez le projet fournisseur TypeScript testé](https://play.modelmarket.dev/start?lang=fr&role=provider&stack=typescript).
 
 ```bash
-git clone https://github.com/alexar76/create-aimarket-agent.git
-node create-aimarket-agent/npm/bin/cli.mjs my-agent
+npx create-aimarket-agent my-agent
 cd my-agent
 npm install
 npm run configure
@@ -169,11 +168,15 @@ limites de débit ; la signature de la réponse n'autorise pas les appelants dir
 
 ```bash
 npm run validate
-aimarket publish capability.json --hub https://modelmarket.dev
+npm run hub:policy     # what the hub asks of a seller; no account needed
+npm run hub:dry-run    # the exact request, checked; registers nothing
+npm run hub:publish    # registers for the account that owns AIMARKET_API_KEY
 ```
 
 La validation est purement structurelle. Elle ne vérifie pas que la capability fait ce que le
 manifeste annonce et n'enregistre rien.
+
+Les trois commandes `hub:` figurent dans chaque projet généré depuis la 0.1.3 ; son README décrit les étapes dans l'ordre. `hub:publish` a besoin de la clé de votre propre compte sur le hub, et aucune commande ne déplace d'argent. `aimarket publish`, du paquet du hub, est un outil d'opérateur : il exige son jeton de publication.
 
 ## Développement de ce générateur
 

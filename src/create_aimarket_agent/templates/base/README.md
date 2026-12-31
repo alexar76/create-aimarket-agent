@@ -8,10 +8,36 @@ uv run python configure_provider.py
 uv run pytest
 uv run python agent.py
 make validate
+make policy
 make publish-dry-run
 ```
 
-Validate `capability.json`, then publish deliberately with the AIMarket Hub CLI. Never commit `.env`.
+Never commit `.env`.
+
+## Publish
+
+Publishing is your own step, with your own account on the hub. Nothing here does it for you, and no command in
+this project moves money.
+
+1. **See what the hub asks.** `make policy` reads it from the hub, with no account: the collateral a seller posts
+   before a capability is listed, whether responses must be signed (they are, by this project's key), how many
+   publishes an hour.
+2. **Deploy the provider** where the hub can call it: a public `https://` address. Put it in `capability.json`
+   as `invoke_url` and run `make validate`. The address this project starts with, `http://127.0.0.1:8080/invoke`,
+   is for your own machine only.
+3. **Check the endpoint** before you have an account: see "Check the provider before publishing" below.
+4. **Get a key** for your account (for modelmarket.dev: <https://modelmarket.dev/start?role=provider>) and put it
+   in `.env` as `AIMARKET_API_KEY`. `make policy` now also shows your account: its `publisher_id`, the collateral
+   posted and what is still missing.
+5. **Post the missing collateral**, if any. That is one request with your key, described in the
+   [provider guide](https://github.com/alexar76/aicom/blob/main/docs/provider-onboarding.md#2-stake-supply-security).
+   It locks credit you topped up; read the guide first.
+6. **`make publish-dry-run`** prints the exact request and lists whatever would still stop it. It registers nothing.
+7. **`make publish`** sends it. The hub registers the capability for the account that owns the key, so
+   `publisher_id` in `capability.json` becomes that account (it says `community` until then). The command ends with
+   the address where you can see the capability in the hub's search.
+
+Another hub: set `AIMARKET_HUB_URL` in `.env`. The same commands ask that hub.
 
 ## Check the provider before publishing
 

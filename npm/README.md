@@ -13,11 +13,10 @@
 
 ## Quick start
 
-The npm generator is not published yet. Use the source command below (Node.js 22+) or [download the tested TypeScript provider project](https://play.modelmarket.dev/start?lang=en&role=provider&stack=typescript).
+The same generator is on npm (Node.js 22+): the command below. Or [download the tested TypeScript provider project](https://play.modelmarket.dev/start?lang=en&role=provider&stack=typescript).
 
 ```bash
-git clone https://github.com/alexar76/create-aimarket-agent.git
-node create-aimarket-agent/npm/bin/cli.mjs my-agent
+npx create-aimarket-agent my-agent
 cd my-agent
 npm install
 npm run configure
@@ -164,11 +163,15 @@ does not authorize direct callers.
 
 ```bash
 npm run validate
-aimarket publish capability.json --hub https://modelmarket.dev
+npm run hub:policy     # what the hub asks of a seller; no account needed
+npm run hub:dry-run    # the exact request, checked; registers nothing
+npm run hub:publish    # registers for the account that owns AIMARKET_API_KEY
 ```
 
 Validation is structural only. It does not check that the capability does what the manifest claims,
 and it does not register anything.
+
+The three `hub:` commands are in every generated project since 0.1.3; its README has the steps in order. `hub:publish` needs the key of your own account on the hub, and no command moves money. The hub package's `aimarket publish` is an operator's tool: it needs an operator's publish token.
 
 ## Development of this generator
 

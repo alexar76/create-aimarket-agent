@@ -47,11 +47,10 @@ The command, identifiers, flags, and generated filenames are stable in every lan
 
 ### Prefer TypeScript?
 
-The npm generator is not published yet. Use the source command below (Node.js 22+) or [download the tested TypeScript provider project](https://play.modelmarket.dev/start?lang=en&role=provider&stack=typescript).
+The same generator is on npm (Node.js 22+): the command below. Or [download the tested TypeScript provider project](https://play.modelmarket.dev/start?lang=en&role=provider&stack=typescript).
 
 ```bash
-git clone https://github.com/alexar76/create-aimarket-agent.git
-node create-aimarket-agent/npm/bin/cli.mjs my-agent
+npx create-aimarket-agent my-agent
 cd my-agent
 npm install && npm run configure && npm test && npm run dev
 ```

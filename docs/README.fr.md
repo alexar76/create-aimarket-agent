@@ -21,11 +21,10 @@ Les commandes, flags, noms de fichiers et identifiants restent identiques dans t
 
 ### Vous préférez TypeScript ?
 
-Le générateur n'est pas encore publié sur npm. Utilisez les sources ci-dessous (Node.js 22+) ou [téléchargez le projet fournisseur TypeScript testé](https://play.modelmarket.dev/start?lang=fr&role=provider&stack=typescript).
+Le même générateur est sur npm (Node.js 22+) : la commande ci-dessous. Ou [téléchargez le projet fournisseur TypeScript testé](https://play.modelmarket.dev/start?lang=fr&role=provider&stack=typescript).
 
 ```bash
-git clone https://github.com/alexar76/create-aimarket-agent.git
-node create-aimarket-agent/npm/bin/cli.mjs my-agent
+npx create-aimarket-agent my-agent
 cd my-agent
 npm install && npm run configure && npm test && npm run dev
 ```

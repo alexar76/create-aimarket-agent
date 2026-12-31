@@ -13,11 +13,10 @@
 
 ## 快速开始
 
-生成器尚未发布到 npm。请使用下方源码命令（Node.js 22+），或[下载经过测试的 TypeScript 提供方项目](https://play.modelmarket.dev/start?lang=zh&role=provider&stack=typescript).
+同一个生成器已发布到 npm（Node.js 22+）：见下方命令。或[下载经过测试的 TypeScript 提供方项目](https://play.modelmarket.dev/start?lang=zh&role=provider&stack=typescript).
 
 ```bash
-git clone https://github.com/alexar76/create-aimarket-agent.git
-node create-aimarket-agent/npm/bin/cli.mjs my-agent
+npx create-aimarket-agent my-agent
 cd my-agent
 npm install
 npm run configure
@@ -157,10 +156,14 @@ docker run --read-only --tmpfs /tmp -p 127.0.0.1:8080:8080 -v my-agent-key:/data
 
 ```bash
 npm run validate
-aimarket publish capability.json --hub https://modelmarket.dev
+npm run hub:policy     # what the hub asks of a seller; no account needed
+npm run hub:dry-run    # the exact request, checked; registers nothing
+npm run hub:publish    # registers for the account that owns AIMARKET_API_KEY
 ```
 
 校验只针对结构。它不会检查 capability 是否真的做到清单所声称的事情，也不会注册任何东西。
+
+自 0.1.3 起，每个生成的项目都带有这三个 `hub:` 命令，其 README 按顺序列出了步骤。`hub:publish` 需要你自己在 hub 上的账户密钥，任何命令都不会动用资金。hub 软件包中的 `aimarket publish` 是运营者的工具：它需要运营者的发布令牌。
 
 ## 本生成器的开发
 

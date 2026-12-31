@@ -57,7 +57,10 @@ def test_reference_tutorial_is_complete_in_five_languages():
             "/verification/{",
             "uv run pytest -q",
             "docker build",
-            "aimarket publish capability.json --hub https://modelmarket.dev",
+            # The project's own commands (0.1.3). `aimarket publish` needs an operator's token.
+            "make policy",
+            "make publish-dry-run",
+            "make publish ",
             "Alien Monitor",
         ):
             assert token in text, (lang, token)
@@ -83,7 +86,8 @@ TYPESCRIPT_DOCS = {
     "fr": ROOT / "docs" / "typescript.fr.md",
     "zh": ROOT / "docs" / "typescript.zh.md",
 }
-NPX_COMMAND = "node create-aimarket-agent/npm/bin/cli.mjs my-agent"
+# The generator is on npm since 27 December 2026; until 0.1.3 the READMEs still gave the source command.
+NPX_COMMAND = "npx create-aimarket-agent my-agent"
 
 
 def test_typescript_documentation_is_complete_in_five_languages():
@@ -140,3 +144,20 @@ def test_every_readme_points_at_the_typescript_flavour():
         assert NPX_COMMAND in text, lang
         marker = "npm/README.md" if lang == "en" else f"typescript.{lang}.md"
         assert marker in text, lang
+
+
+def test_no_document_sends_a_newcomer_to_the_operators_publish_command():
+    """`aimarket publish` belongs to the hub package and sends an operator's publish token. Until 0.1.3 the
+    tutorial and the TypeScript guide named it as the way to publish, in five languages."""
+    for path in [*DOCS.values(), *TUTORIALS.values(), *(ROOT / "docs").glob("typescript.*.md"), ROOT / "npm" / "README.md"]:
+        text = path.read_text(encoding="utf-8")
+        assert "aimarket publish capability.json" not in text, path.name
+        assert "not published yet" not in text, path.name
+
+
+def test_the_typescript_guide_names_the_three_hub_commands_in_five_languages():
+    for path in [ROOT / "npm" / "README.md", *(ROOT / "docs").glob("typescript.*.md")]:
+        text = path.read_text(encoding="utf-8")
+        for command in ("npm run hub:policy", "npm run hub:dry-run", "npm run hub:publish"):
+            assert command in text, (path.name, command)
+

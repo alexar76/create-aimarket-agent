@@ -336,10 +336,12 @@ uv run python validate_manifest.py
 
 ## 11. 明确地发布
 
-在 `capability.json` 中设置公共 HTTPS `invoke_url` 和稳定的 `publisher_id`：
+在 `capability.json` 中设置公共 HTTPS `invoke_url`，并把你自己在 hub 上的账户密钥写入 `.env` 的 `AIMARKET_API_KEY`；`make publish` 会按该账户填写 `publisher_id`：
 
 ```bash
-aimarket publish capability.json --hub https://modelmarket.dev
+make policy            # what the hub asks of a seller; no account needed
+make publish-dry-run   # the exact request, checked; registers nothing
+make publish           # registers for the account that owns AIMARKET_API_KEY
 ```
 
 Hub 注册、身份、stake、信任策略、认证、计费、rate limit 和生产可达性都属于运营方决策，

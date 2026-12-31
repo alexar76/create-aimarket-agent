@@ -12,7 +12,10 @@
     "validate": "npm run build && node dist/scripts/validateManifest.js",
     "test": "npm run build && node --test \"dist/test/**/*.test.js\"",
     "start": "node dist/src/agent.js",
-    "dev": "npm run build && node dist/src/agent.js"
+    "dev": "npm run build && node dist/src/agent.js",
+    "hub:policy": "npm run build && node dist/scripts/publish.js policy",
+    "hub:dry-run": "npm run configure && node dist/scripts/publish.js dry-run",
+    "hub:publish": "npm run configure && node dist/scripts/publish.js publish"
   },
   "dependencies": {},
   "devDependencies": {
